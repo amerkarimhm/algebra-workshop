@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورشة التوليفات وذات الحدين — Eng Amer Karim · AK-L1</title>
+<meta name="description" content="معمل جبر عملي: ماكينة تركيب تختار وترتب عناصر حقيقية وتعدّ التباديل والتوافيق قدامك، وخط تجميع يبني مفكوك ذات الحدين ومعاملاته من صف باسكال، مع تحدي تشغيل.">
+<meta name="author" content="Eng Amer Karim">
+<meta name="theme-color" content="#f7f3ea">
+<style>:root{
+  --bg:#f7f3ea; --ink:#1e1a15; --muted:#6f6759; --line:#e3d9c8; --card:#fffdf8;
+  --accent:#8a5a2b; --accent-soft:#f0e3d2; --ok:#1f6b45; --warn:#a8441f; --shadow:0 1px 0 rgba(30,26,21,.04),0 8px 24px -18px rgba(30,26,21,.35);
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI","Noto Naskh Arabic","Cairo",Tahoma,Arial,sans-serif;
+  font-size:16px; line-height:1.7; -webkit-text-size-adjust:100%;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.top{
+  position:sticky;top:0;z-index:20;background:rgba(247,243,234,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.top .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{font-weight:800;letter-spacing:.2px;color:var(--ink);font-size:17px}
+.code{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:#fff}
+.top nav{margin-inline-start:auto;display:flex;gap:14px;font-size:14px}
+.hero{padding:34px 0 10px}
+.hero h1{font-size:clamp(24px,4.2vw,34px);line-height:1.35;margin:0 0 10px;font-weight:800}
+.hero p{margin:0;color:var(--muted);max-width:70ch;font-size:16px}
+.hero .kicker{display:inline-block;font-size:12.5px;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 11px;margin-bottom:12px;font-weight:700}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 14px}
+.tab{
+  border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;
+  font:inherit;font-size:14px;cursor:pointer;transition:.15s;
+}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:18px;align-items:start;margin-bottom:26px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 8px;box-shadow:var(--shadow)}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.stage canvas{display:block;width:100%;height:auto;border-radius:10px;touch-action:none}
+.ctl{margin-bottom:14px}
+.ctl .lbl{display:flex;align-items:baseline;gap:8px;justify-content:space-between;font-size:14px;font-weight:700}
+.ctl .unit{font-size:12px;color:var(--muted);font-weight:500}
+.ctl .hint{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.row{display:flex;gap:8px;align-items:center;margin-top:6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:var(--accent-soft)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25);margin-top:-7px;cursor:pointer}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:var(--accent-soft)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:3px solid #fff;border-radius:50%;background:var(--accent);cursor:pointer}
+input[type=number],input[type=text],select{
+  font:inherit;font-size:14.5px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);width:100%;
+}
+input[type=number]{max-width:110px;direction:ltr;text-align:right}
+input:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.btn{
+  font:inherit;font-weight:700;font-size:14.5px;padding:9px 18px;border-radius:10px;border:1px solid var(--ink);
+  background:var(--ink);color:#fff;cursor:pointer;transition:.15s;
+}
+.btn:hover{opacity:.9}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn.accent{background:var(--accent);border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{flex:1;font:inherit;font-size:14px;padding:8px 6px;border:0;background:transparent;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:700}
+.err{display:none;margin-top:8px;font-size:13px;color:#fff;background:var(--warn);border-radius:8px;padding:7px 10px;line-height:1.5}
+.err.show{display:block}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 26px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;box-shadow:var(--shadow)}
+.stat .k{font-size:12.5px;color:var(--muted);margin-bottom:2px}
+.stat .v{font-size:24px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:13px;font-weight:600;color:var(--muted)}
+.stat.hl{border-color:var(--accent);background:var(--accent-soft)}
+section.block{margin:0 0 30px}
+section.block h2{font-size:20px;margin:0 0 12px;font-weight:800}
+section.block h3{font-size:16.5px;margin:18px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding-inline-start:38px;margin-bottom:10px;color:#2c261e}
+.steps li::before{
+  content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:26px;height:26px;border-radius:50%;
+  background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:13px;display:grid;place-items:center;
+}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 4px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:9px 11px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--accent-soft);font-size:13.5px;font-weight:700;color:#4a3a26}
+tr:last-child td{border-bottom:0}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;background:#f3ede1;border-radius:5px;padding:1px 6px;direction:ltr;display:inline-block}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;background:#f3ede1;border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin:8px 0;font-size:14px;overflow-x:auto;white-space:pre-wrap}
+.note{border-inline-start:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:10px 13px;font-size:14px;color:#4a3a26;margin:12px 0}
+.warnbox{border-inline-start:3px solid var(--warn);background:#fbe9e2;border-radius:0 10px 10px 0;padding:10px 13px;font-size:14px;color:#7a2f12;margin:12px 0}
+.okbox{border-inline-start:3px solid var(--ok);background:#e6f1ea;border-radius:0 10px 10px 0;padding:10px 13px;font-size:14px;color:#164a30;margin:12px 0}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 34px;color:var(--muted);font-size:13.5px}
+footer .wrap{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+footer .sp{margin-inline-start:auto}
+.soundbtn{border:1px solid var(--line);background:#fff;border-radius:999px;width:34px;height:34px;cursor:pointer;font-size:15px;line-height:1;display:grid;place-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;color:var(--muted)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);padding:8px 4px 2px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+@media(max-width:560px){
+  body{font-size:15.5px}
+  .hero{padding-top:22px}
+  .top .wrap{height:54px;gap:8px}
+  .brand{font-size:15px}
+  .top nav{font-size:13px;gap:10px}
+  .stat .v{font-size:21px}
+  .card,.panel{padding:14px}
+  table{font-size:13.5px}
+  th,td{padding:7px 8px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./">Eng Amer Karim</a>
+  <span class="code">AK-L1</span>
+  <nav>
+    <a href="docs.html">التوثيق</a>
+    <button class="soundbtn" id="snd" title="الصوت" aria-label="الصوت">&#128266;</button>
+  </nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+  <span class="kicker">الجبر · تالتة ثانوي — تدريب عملي</span>
+  <h1>ورشة التوليفات وذات الحدين</h1>
+  <p>ماكينة تركيب حقيقية: تحدد عدد القطع وعدد الأماكن، والماكينة ترتّب القطع واحدة واحدة قدامك وتعدّ معاها كل احتمال. وجنبها خط تجميع بيبني مفكوك (a + b)<sup>n</sup> حدّ حدّ، والمعاملات بتطلع من صف باسكال نفسه. مش ورقة حل مسائل — ماكينة بتشغّلها بإيدك.</p>
+</section>
+
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" data-st="0" aria-selected="true">١ · ماكينة التركيب</button>
+  <button class="tab" role="tab" data-st="1" aria-selected="false">٢ · خط ذات الحدين</button>
+  <button class="tab" role="tab" data-st="2" aria-selected="false">٣ · التحدي</button>
+</div>
+
+<!-- ============ STATION 1 ============ -->
+<div class="station" data-st="0">
+  <div class="grid">
+    <div class="panel">
+      <div class="ctl">
+        <div class="lbl"><span>عدد العناصر <span class="mono">n</span></span><span class="unit">قطعة</span></div>
+        <div class="row"><input type="range" id="n_rng" min="2" max="10" step="1" value="6"><input type="number" id="n_num" min="2" max="10" step="1" value="6"></div>
+        <div class="hint">المخزن فيه n قطعة مرقّمة، كل واحدة مختلفة عن التانية.</div>
+      </div>
+      <div class="ctl">
+        <div class="lbl"><span>عدد الأماكن <span class="mono">r</span></span><span class="unit">مكان</span></div>
+        <div class="row"><input type="range" id="r_rng" min="1" max="6" step="1" value="3"><input type="number" id="r_num" min="1" max="6" step="1" value="3"></div>
+        <div class="hint">الأماكن فاضية في القمة، والقطعة بتتحط في مكان واحد بس.</div>
+      </div>
+      <div class="ctl">
+        <div class="lbl"><span>نوع العملية</span></div>
+        <div class="seg" id="mode_seg">
+          <button data-mode="P" aria-pressed="true">تباديل (الترتيب يفرق)</button>
+          <button data-mode="C" aria-pressed="false">توافيق (الترتيب مايفرقش)</button>
+        </div>
+        <div class="hint" id="mode_hint">التباديل: نفس القطع بترتيب مختلف = احتمال مختلف.</div>
+      </div>
+      <div class="ctl" style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn accent" id="run">شغّل الماكينة</button>
+        <button class="btn ghost" id="reset">صفّر</button>
+      </div>
+      <div class="err" id="err1"></div>
+    </div>
+    <div class="stage">
+      <canvas id="cv1" width="920" height="470" aria-label="ماكينة التركيب"></canvas>
+      <div class="legend"><span><i style="background:#c9a227"></i>قطعة في المخزن</span><span><i style="background:#8a5a2b"></i>قطعة اتركبت</span><span><i style="background:#e3d9c8"></i>مكان فاضي</span></div>
+    </div>
+  </div>
+
+  <div class="readouts">
+    <div class="stat"><div class="k">مضروب <span class="mono">n!</span></div><div class="v" id="s_fact">720</div></div>
+    <div class="stat"><div class="k">تباديل <span class="mono">nPr</span></div><div class="v" id="s_perm">120</div></div>
+    <div class="stat"><div class="k">توافيق <span class="mono">nCr</span></div><div class="v" id="s_comb">20</div></div>
+    <div class="stat hl"><div class="k">الماكينة بتحسب دلوقتي</div><div class="v" id="s_now">120 <small>احتمال</small></div></div>
+  </div>
+
+  <section class="block">
+    <h2>إيه اللي بيحصل جوه الماكينة</h2>
+    <div class="card">
+      <ol class="steps">
+        <li>المخزن فيه <span class="mono">n</span> قطعة. أول مكان بياخد أي واحدة منهم: <span class="mono">n</span> اختيارات.</li>
+        <li>المكان التاني بياخد من الباقي: <span class="mono">n−1</span> اختيارات، لأن القطعة الأولى خرجت من المخزن.</li>
+        <li>كل مكان جديد بيضيّق الاختيارات بواحد، لحد ما تملأ <span class="mono">r</span> مكان. الضرب المتتالي ده هو عدد التباديل.</li>
+        <li>في التوافيق الترتيب مش مهم: كل مجموعة من <span class="mono">r</span> قطع اتعدّت <span class="mono">r!</span> مرة بترتيباتها. عشان كده بنقسم على <span class="mono">r!</span> مرة واحدة.</li>
+      </ol>
+      <div class="formula" id="live_calc">nPr = 6 × 5 × 4 = 120</div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ STATION 2 ============ -->
+<div class="station" data-st="1" hidden>
+  <div class="grid">
+    <div class="panel">
+      <div class="ctl">
+        <div class="lbl"><span>الأس <span class="mono">n</span></span><span class="unit">في (a + b)<sup>n</sup></span></div>
+        <div class="row"><input type="range" id="bn_rng" min="1" max="8" step="1" value="4"><input type="number" id="bn_num" min="1" max="8" step="1" value="4"></div>
+      </div>
+      <div class="ctl">
+        <div class="lbl"><span>قيمة <span class="mono">a</span></span><span class="unit">عدد</span></div>
+        <div class="row"><input type="number" id="ba" value="2" step="1" min="-99" max="99"></div>
+      </div>
+      <div class="ctl">
+        <div class="lbl"><span>قيمة <span class="mono">b</span></span><span class="unit">عدد</span></div>
+        <div class="row"><input type="number" id="bb" value="3" step="1" min="-99" max="99"></div>
+      </div>
+      <div class="ctl" style="display:flex;gap:8px"><button class="btn accent" id="build">ابني المفكوك</button></div>
+      <div class="hint">غيّر a و b وشوف مجموع الحدود بيطلع نفس (a + b)<sup>n</sup> بالظبط — ده تحقق من المفكوك بإيدك.</div>
+      <div class="err" id="err2"></div>
+    </div>
+    <div class="stage" style="padding:14px">
+      <div id="terms" style="display:flex;gap:8px;flex-wrap:wrap;min-height:150px;align-content:flex-start"></div>
+      <div id="pascal" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <div class="readouts">
+    <div class="stat"><div class="k">عدد الحدود</div><div class="v" id="b_terms">5</div></div>
+    <div class="stat"><div class="k">مجموع المعاملات <span class="mono">2^n</span></div><div class="v" id="b_sum">16</div></div>
+    <div class="stat"><div class="k">قيمة المفكوك</div><div class="v" id="b_val">625</div></div>
+    <div class="stat hl"><div class="k">تحقق <span class="mono">(a+b)^n</span></div><div class="v" id="b_check">625 <small>مطابق</small></div></div>
+  </div>
+
+  <section class="block">
+    <h2>خط التجميع</h2>
+    <div class="card">
+      <p style="margin-top:0">كل حد في المفكوك بيتبني من تلات حاجات: معامل من صف باسكال، و<b>a</b> مرفوع لأس بيقلّ، و<b>b</b> مرفوع لأس بيزيد. أول حد <span class="mono">a<sup>n</sup></span> وآخر حد <span class="mono">b<sup>n</sup></span>، وما بينهم الحدود بتتبادل.</p>
+      <div class="formula" id="b_formula">(a+b)^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4</div>
+      <div class="note">لو عوّضت بـ a = 2 و b = 3، مجموع الحدود لازم يساوي ٥⁴ = ٦٢٥. أي فرق معناه معامل غلط — وده أسرع اختبار للمفكوك.</div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ STATION 3 ============ -->
+<div class="station" data-st="2" hidden>
+  <div class="grid">
+    <div class="panel">
+      <div class="ctl">
+        <div class="lbl"><span>الهدف</span></div>
+        <div class="hint" id="ch_text" style="font-size:15px;color:#1e1a15">…</div>
+      </div>
+      <div class="ctl">
+        <div class="lbl"><span>الماكينة بتطلع دلوقتي</span><span class="unit" id="ch_mode"></span></div>
+        <div class="hint" id="ch_now" style="font-size:15px;color:#1e1a15">…</div>
+      </div>
+      <div class="ctl" style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn accent" id="ch_check">تحقّق</button>
+        <button class="btn ghost" id="ch_hint">هنت</button>
+        <button class="btn ghost" id="ch_new">هدف جديد</button>
+      </div>
+      <div class="err" id="err3"></div>
+      <div class="okbox" id="ch_ok" style="display:none">الهدف اتحقق. الماكينة مضبوطة.</div>
+    </div>
+    <div class="stage" style="padding:16px">
+      <div id="ch_panel"></div>
+    </div>
+  </div>
+  <section class="block">
+    <h2>إزاي تلعب</h2>
+    <div class="card">
+      <ol class="steps">
+        <li>الهدف رقم احتمال مطلوب من الماكينة (تباديل أو توافيق).</li>
+        <li>غيّر <span class="mono">n</span> و <span class="mono">r</span> ونوع العملية من ماكينة التركيب، وارجع هنا واضغط «تحقّق».</li>
+        <li>لو عايز تتعلم أسرع: جرّب تقلّل r بواحد وشوف الرقم بيتغير إزاي — ده اللي بيبني الإحساس بالفرق بين التباديل والتوافيق.</li>
+      </ol>
+    </div>
+  </section>
+</div>
+
+</main>
+<footer><div class="wrap">
+  <span>Eng Amer Karim — AK-L1</span>
+  <span class="sp"><a href="docs.html">التوثيق الكامل: الرموز والمعادلات والمصادر</a></span>
+</div></footer>
+<script>
+/* ---- الصوت: نغمة قصيرة داخل الصفحة (WebAudio) ---- */
+(function(){
+  var on = true, ctx = null;
+  var b = document.getElementById('snd');
+  if(!b) return;
+  b.addEventListener('click', function(){ on = !on; b.style.opacity = on ? 1 : .4; b.title = on ? 'الصوت: مفتوح' : 'الصوت: مقفول'; });
+  window.akBeep = function(freq, dur, type){
+    if(!on) return;
+    try{
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type || 'sine'; o.frequency.value = freq || 520;
+      g.gain.setValueAtTime(0.0001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.06, ctx.currentTime + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + (dur || 0.12));
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + (dur || 0.12) + 0.02);
+    }catch(e){}
+  };
+  window.akSoundOn = function(){ return on; };
+})();
+
+/* ===== AK208 — ورشة التوليفات وذات الحدين ===== */
+(function(){
+  'use strict';
+
+  var state = { n: 6, r: 3, mode: 'P' };
+  var anim = { running:false, placed:0, t:0, raf:0, from:null };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(x){ return '\u2066' + Number(x).toLocaleString('en-US') + '\u2069'; };
+
+  /* ---------- math ---------- */
+  function fact(k){ var v=1; for(var i=2;i<=k;i++) v*=i; return v; }
+  function nPr(n,r){ var v=1; for(var i=0;i<r;i++) v*=(n-i); return v; }
+  function nCr(n,r){ return Math.round(nPr(n,r)/fact(r)); }
+  function C(n,k){ return nCr(n,k); }
+
+  /* ---------- validation ---------- */
+  function showErr(el,msg){ if(!msg){ el.className='err'; el.textContent=''; return; } el.className='err show'; el.textContent=msg; }
+
+  function setN(raw, src){
+    var v = Number(raw);
+    if(raw==='' || !isFinite(v)){ showErr($('err1'),'اكتب عدد صحيح للعناصر — الخانة فاضية أو فيها حاجة مش رقم.'); return false; }
+    if(Math.round(v)!==v){ showErr($('err1'),'عدد العناصر لازم يكون عدد صحيح، مش كسر.'); return false; }
+    if(v<2 || v>10){ showErr($('err1'),'عدد العناصر لازم يكون بين ٢ و ١٠. الماكينة مصممة للمدى ده.'); return false; }
+    showErr($('err1'),'');
+    state.n = v;
+    if(state.r > state.n){ state.r = state.n; }
+    sync();
+    return true;
+  }
+  function setR(raw){
+    var v = Number(raw);
+    if(raw==='' || !isFinite(v)){ showErr($('err1'),'اكتب عدد الأماكن — الخانة فاضية أو فيها حاجة مش رقم.'); return false; }
+    if(Math.round(v)!==v){ showErr($('err1'),'عدد الأماكن لازم يكون عدد صحيح.'); return false; }
+    if(v<1){ showErr($('err1'),'عدد الأماكن لازم يكون ١ على الأقل.'); return false; }
+    if(v>state.n){ showErr($('err1'),'عدد الأماكن أكبر من عدد العناصر: مستحيل تحط '+v+' قطعة في مخزن فيه '+state.n+' بس.'); return false; }
+    if(v>10){ showErr($('err1'),'الحد الأقصى للأماكن ١٠.'); return false; }
+    showErr($('err1'),'');
+    state.r = v;
+    sync();
+    return true;
+  }
+
+  /* ---------- sync UI ---------- */
+  function sync(){
+    var n=state.n, r=state.r;
+    $('n_rng').value = n; $('n_num').value = n;
+    $('r_rng').max = n; $('r_rng').value = r; $('r_num').max = n; $('r_num').value = r;
+    $('mode_hint').textContent = state.mode==='P'
+      ? 'التباديل: نفس القطع بترتيب مختلف = احتمال مختلف.'
+      : 'التوافيق: نفس المجموعة بترتيب مختلف = نفس الاحتمال، فبنقسم على r!.';
+    Array.prototype.forEach.call($('mode_seg').children, function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.mode===state.mode));
+    });
+    $('s_fact').textContent = fmt(fact(n));
+    $('s_perm').textContent = fmt(nPr(n,r));
+    $('s_comb').textContent = fmt(nCr(n,r));
+    var now = state.mode==='P' ? nPr(n,r) : nCr(n,r);
+    $('s_now').innerHTML = fmt(now) + ' <small>احتمال</small>';
+    var chain = [];
+    for(var i=0;i<r;i++) chain.push(n-i);
+    var calc = state.mode==='P'
+      ? 'nPr = ' + chain.join(' × ') + ' = ' + fmt(nPr(n,r))
+      : 'nPr = ' + chain.join(' × ') + ' = ' + fmt(nPr(n,r)) + '\nnCr = ' + fmt(nPr(n,r)) + ' ÷ ' + r + '! = ' + fmt(nPr(n,r)) + ' ÷ ' + fmt(fact(r)) + ' = ' + fmt(nCr(n,r));
+    $('live_calc').textContent = calc;
+    resetAnim();
+    draw();
+    renderChallenge();
+  }
+
+  /* ---------- canvas ---------- */
+  var cv = $('cv1'), cx = cv.getContext('2d');
+  var LOGW = 920, LOGH = 470;
+  function fit(){
+    var dpr = window.devicePixelRatio || 1;
+    var w = cv.clientWidth || 920;
+    var h = Math.round(w * LOGH / LOGW);
+    cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr);
+    cv.style.height = h + 'px';
+    var s = w / LOGW;
+    cx.setTransform(dpr*s,0,0,dpr*s,0,0);
+    draw();
+  }
+  function W(){ return LOGW; }
+  function H(){ return LOGH; }
+
+  function draw(){
+    var w = W(), h = H();
+    cx.direction='ltr'; cx.clearRect(0,0,w,h);
+    cx.fillStyle = '#fffdf8'; cx.fillRect(0,0,w,h);
+
+    var n=state.n, r=state.r;
+    var slotW = Math.min(96, (w-80)/Math.max(r,1) - 10);
+    var slotGap = 12;
+    var slotTotal = r*slotW + (r-1)*slotGap;
+    var sx = (w - slotTotal)/2, sy = 70;
+
+    /* labels */
+    cx.font = '600 14px "Segoe UI",Tahoma,sans-serif';
+    cx.fillStyle = '#6f6759'; cx.textAlign = 'right';
+    cx.fillText('الأماكن ('+r+')', w-18, 44);
+    cx.fillText('المخزن ('+n+')', w-18, 268);
+
+    /* slots */
+    for(var i=0;i<r;i++){
+      var x = sx + i*(slotW+slotGap);
+      var filled = i < anim.placed;
+      cx.beginPath();
+      roundRect(cx, x, sy, slotW, 78, 10);
+      cx.fillStyle = filled ? '#8a5a2b' : '#f3ede1';
+      cx.fill();
+      cx.lineWidth = 2; cx.strokeStyle = filled ? '#6d451f' : '#e3d9c8'; cx.stroke();
+      cx.textAlign='center';
+      if(filled){
+        cx.fillStyle = '#fff'; cx.font = '800 26px "Segoe UI",Tahoma,sans-serif';
+        cx.fillText(String(i+1), x+slotW/2, sy+50);
+        cx.font = '600 11px "Segoe UI",Tahoma,sans-serif';
+        cx.fillStyle = 'rgba(255,255,255,.8)';
+        cx.fillText('مكان ' + (i+1), x+slotW/2, sy+20);
+      } else {
+        cx.fillStyle = '#b6ab98'; cx.font = '700 22px "Segoe UI",Tahoma,sans-serif';
+        cx.fillText('؟', x+slotW/2, sy+50);
+      }
+    }
+
+    /* conveyor line */
+    cx.strokeStyle = '#e3d9c8'; cx.lineWidth = 2; cx.setLineDash([6,6]);
+    cx.beginPath(); cx.moveTo(sx, sy+96); cx.lineTo(sx+slotTotal, sy+96); cx.stroke();
+    cx.setLineDash([]);
+
+    /* rack */
+    var discR = Math.min(22, (w-70)/n/2 - 4);
+    var rackTotal = n*(discR*2+10) - 10;
+    var rx = (w - rackTotal)/2, ry = 330;
+    for(var j=0;j<n;j++){
+      var cx0 = rx + discR + j*(discR*2+10);
+      var used = j < anim.placed;
+      cx.beginPath(); cx.arc(cx0, ry, discR, 0, Math.PI*2);
+      cx.fillStyle = used ? '#e3d9c8' : '#c9a227'; cx.fill();
+      cx.lineWidth = 2; cx.strokeStyle = used ? '#d5c9b4' : '#a9861a'; cx.stroke();
+      cx.fillStyle = used ? '#a89c88' : '#3a2c07';
+      cx.font = '800 15px "Segoe UI",Tahoma,sans-serif'; cx.textAlign='center';
+      cx.fillText(String(j+1), cx0, ry+6);
+    }
+
+    /* multiplication chain */
+    var parts = [];
+    for(var k=0;k<anim.placed;k++) parts.push(n-k);
+    cx.textAlign='center'; cx.font='800 17px ui-monospace,Menlo,Consolas,monospace';
+    cx.fillStyle = '#1e1a15';
+    var line = parts.length ? parts.join(' × ') : 'لسه ما بدأتش';
+    cx.fillText(line, w/2, 210);
+    if(state.mode==='C' && anim.placed===r && r>0){
+      cx.font='600 13px "Segoe UI",Tahoma,sans-serif'; cx.fillStyle='#6f6759';
+      cx.fillText('÷ ' + r + '! = ' + fmt(fact(r)) + '  →  ' + fmt(nCr(n,r)) + ' توليفة', w/2, 234);
+    } else if(anim.placed===r && r>0){
+      cx.font='600 13px "Segoe UI",Tahoma,sans-serif'; cx.fillStyle='#6f6759';
+      cx.fillText('= ' + fmt(nPr(n,r)) + ' ترتيب', w/2, 234);
+    }
+  }
+
+  function roundRect(c,x,y,w,h,r){
+    c.beginPath(); c.moveTo(x+r,y); c.lineTo(x+w-r,y); c.quadraticCurveTo(x+w,y,x+w,y+r);
+    c.lineTo(x+w,y+h-r); c.quadraticCurveTo(x+w,y+h,x+w-r,y+h); c.lineTo(x+r,y+h);
+    c.quadraticCurveTo(x,y+h,x,y+h-r); c.lineTo(x,y+r); c.quadraticCurveTo(x,y,x+r,y); c.closePath();
+  }
+
+  function resetAnim(){
+    cancelAnimationFrame(anim.raf);
+    anim.running=false; anim.placed=0; anim.t=0;
+  }
+  function run(){
+    resetAnim();
+    anim.running = true;
+    var step = 0;
+    var speed = 420;
+    function tick(ts){
+      if(!anim.t) anim.t = ts;
+      var dt = ts - anim.t;
+      if(dt > speed){
+        step++; anim.placed = step; anim.t = ts;
+        draw();
+        if(window.akBeep) window.akBeep(360 + step*70, .09, 'triangle');
+        if(step >= state.r){ anim.running=false; if(window.akBeep) window.akBeep(720,.16,'sine'); return; }
+      }
+      anim.raf = requestAnimationFrame(tick);
+    }
+    anim.raf = requestAnimationFrame(tick);
+  }
+
+  /* ---------- binomial ---------- */
+  function buildBinomial(){
+    var raw = $('bn_num').value, n = Number(raw);
+    if(raw==='' || !isFinite(n) || Math.round(n)!==n){ showErr($('err2'),'الأس لازم يكون عدد صحيح من ١ لـ ٨.'); return; }
+    if(n<1 || n>8){ showErr($('err2'),'الأس لازم يكون بين ١ و ٨ — فوق كده الحدود بتبقى طويلة على الشاشة.'); return; }
+    var a = Number($('ba').value), b = Number($('bb').value);
+    if($('ba').value==='' || !isFinite(a)){ showErr($('err2'),'قيمة a لازم تكون رقم.'); return; }
+    if($('bb').value==='' || !isFinite(b)){ showErr($('err2'),'قيمة b لازم تكون رقم.'); return; }
+    if(Math.abs(a)>99 || Math.abs(b)>99){ showErr($('err2'),'خلي a و b بين −٩٩ و ٩٩ عشان الأرقام تفضل مقروءة.'); return; }
+    showErr($('err2'),'');
+
+    var host = $('terms'); host.innerHTML = '';
+    var total = 0, formulas = [];
+    for(var k=0;k<=n;k++){
+      var c = C(n,k);
+      var pw = Math.pow(a, n-k) * Math.pow(b, k);
+      total += c*pw;
+      var label = String(c);
+      if(n-k>0) label += 'a' + (n-k>1 ? '^'+(n-k) : '');
+      if(k>0) label += 'b' + (k>1 ? '^'+k : '');
+      formulas.push((c===1 && k>0 && k<n ? '' : c) + (n-k>0?'a'+(n-k>1?(n-k):''):'') + (k>0?'b'+(k>1?k:''):''));
+      var card = document.createElement('div');
+      card.style.cssText = 'flex:0 0 auto;background:#fff;border:1px solid #e3d9c8;border-radius:12px;padding:10px 13px;min-width:104px;text-align:center';
+      card.innerHTML = '<div style="font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#6f6759;direction:ltr">C('+n+','+k+')='+fmt(c)+'</div>'
+        + '<div style="font-family:ui-monospace,Menlo,monospace;font-size:16px;font-weight:800;direction:ltr;margin:3px 0">'+(label||'1')+'</div>'
+        + '<div style="font-size:13px;color:#8a5a2b;font-variant-numeric:tabular-nums">'+(pw<0?'−':'')+fmt(Math.abs(c*pw))+'</div>';
+      host.appendChild(card);
+    }
+    $('b_terms').textContent = n+1;
+    $('b_sum').textContent = fmt(Math.pow(2,n));
+    $('b_val').textContent = (total<0?'−':'')+fmt(Math.abs(total));
+    var exact = Math.pow(a+b,n);
+    var same = Math.abs(total-exact) < 1e-6;
+    $('b_check').innerHTML = (exact<0?'−':'')+fmt(Math.abs(exact)) + ' <small>'+(same?'مطابق':'مش مطابق')+'</small>';
+    $('b_formula').textContent = '(a+b)^'+n+' = ' + formulas.join(' + ').replace(/\+ -/g,'− ');
+
+    /* pascal row */
+    var rows = [];
+    for(var i=0;i<=n;i++){
+      var row = [];
+      for(var j2=0;j2<=i;j2++) row.push(C(i,j2));
+      rows.push(row);
+    }
+    $('pascal').innerHTML = '<div style="font-size:12.5px;color:#6f6759;margin-bottom:6px">صفوف باسكال لحد الصف '+n+' — الصف الأخير هو معاملات المفكوك:</div>'
+      + rows.map(function(rw,idx){
+        return '<div style="display:flex;gap:5px;justify-content:center;margin-bottom:3px">' + rw.map(function(v){
+          var hot = idx===n;
+          return '<span style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;padding:2px 7px;border-radius:6px;'
+            + (hot?'background:#8a5a2b;color:#fff;font-weight:700':'background:#f3ede1;color:#6f6759') + '">'+v+'</span>';
+        }).join('') + '</div>';
+      }).join('');
+    if(window.akBeep) window.akBeep(same?700:300,.12,'sine');
+  }
+
+  /* ---------- challenge ---------- */
+  var ch = { target:0, mode:'P', solved:false, hintShown:false };
+  function newChallenge(){
+    var pool = [];
+    for(var n=4;n<=9;n++){
+      for(var r=1;r<=Math.min(n,5);r++){
+        pool.push({n:n,r:r,mode:'P',v:nPr(n,r)});
+        pool.push({n:n,r:r,mode:'C',v:nCr(n,r)});
+      }
+    }
+    var pick = pool[Math.floor(Math.random()*pool.length)];
+    ch.target = pick.v; ch.mode = pick.mode; ch.solved=false; ch.hintShown=false;
+    var pnl = $('ch_panel'); if(pnl) pnl.dataset.built = '';
+    $('ch_ok').style.display='none';
+    showErr($('err3'),'');
+    renderChallenge();
+    if(window.akBeep) window.akBeep(480,.08,'square');
+  }
+  function renderChallenge(){
+    var now = state.mode==='P' ? nPr(state.n,state.r) : nCr(state.n,state.r);
+    $('ch_text').innerHTML = 'اضبط الماكينة بحيث تطلع <b style="font-size:18px">'+fmt(ch.target)+'</b> '
+      + (ch.mode==='P'?'<b>تبديل</b>':'<b>توليفة</b>') + '.';
+    $('ch_mode').textContent = state.mode==='P'?'تباديل':'توافيق';
+    $('ch_now').innerHTML = 'n = '+state.n+' · r = '+state.r+' → <b style="font-size:18px">'+fmt(now)+'</b>';
+    var p = $('ch_panel');
+    if(p && p.dataset.built === '1'){
+      var cn = $('ch_n'), cr = $('ch_r'), cc = $('ch_chain');
+      if(cn) cn.value = state.n;
+      if(cr){ cr.value = state.r; cr.max = state.n; }
+      if(cc){
+        var ch2 = []; for(var i2=0;i2<state.r;i2++) ch2.push(state.n-i2);
+        var t2 = 'nPr = ' + ch2.join(' × ') + ' = ' + fmt(nPr(state.n,state.r));
+        if(state.mode==='C') t2 += '\nnCr = ' + fmt(nPr(state.n,state.r)) + ' ÷ ' + state.r + '! = ' + fmt(nCr(state.n,state.r));
+        cc.textContent = t2;
+      }
+      var bp = $('ch_P'), bc = $('ch_C');
+      if(bp) bp.style.cssText = state.mode==='P' ? 'background:#8a5a2b;color:#fff;border-color:#8a5a2b' : '';
+      if(bc) bc.style.cssText = state.mode==='C' ? 'background:#8a5a2b;color:#fff;border-color:#8a5a2b' : '';
+      return;
+    }
+    if(p){
+      p.dataset.built = '1';
+      p.innerHTML = ''
+        + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">'
+        + '<span style="font-size:13px;color:#6f6759">n</span><input type="number" id="ch_n" min="2" max="10" value="'+state.n+'" style="width:76px">'
+        + '<span style="font-size:13px;color:#6f6759">r</span><input type="number" id="ch_r" min="1" max="10" value="'+state.r+'" style="width:76px">'
+        + '<button class="btn ghost" id="ch_P" style="'+(state.mode==='P'?'background:#8a5a2b;color:#fff;border-color:#8a5a2b':'')+'">تباديل</button>'
+        + '<button class="btn ghost" id="ch_C" style="'+(state.mode==='C'?'background:#8a5a2b;color:#fff;border-color:#8a5a2b':'')+'">توافيق</button>'
+        + '</div>'
+        + '<div id="ch_chain" style="font-family:ui-monospace,Menlo,monospace;font-size:14px;color:#4a3a26;direction:ltr;text-align:left;background:#f3ede1;border-radius:10px;padding:10px 12px;min-height:44px"></div>';
+      var chain = []; for(var i=0;i<state.r;i++) chain.push(state.n-i);
+      var txt = 'nPr = ' + chain.join(' × ') + ' = ' + fmt(nPr(state.n,state.r));
+      if(state.mode==='C') txt += '\nnCr = ' + fmt(nPr(state.n,state.r)) + ' ÷ ' + state.r + '! = ' + fmt(nCr(state.n,state.r));
+      $('ch_chain').textContent = txt;
+      $('ch_n').addEventListener('change', function(){ if(setN(this.value)) { } else { this.value = state.n; } });
+      $('ch_r').addEventListener('change', function(){ if(setR(this.value)) { } else { this.value = state.r; } });
+      $('ch_P').addEventListener('click', function(){ state.mode='P'; sync(); });
+      $('ch_C').addEventListener('click', function(){ state.mode='C'; sync(); });
+    }
+  }
+  function checkChallenge(){
+    var now = state.mode==='P' ? nPr(state.n,state.r) : nCr(state.n,state.r);
+    if(state.mode !== ch.mode){
+      showErr($('err3'),'نوع العملية مش مطابق للهدف: الهدف '+(ch.mode==='P'?'تباديل':'توافيق')+'.');
+      return;
+    }
+    if(now !== ch.target){
+      showErr($('err3'),'الماكينة بتطلع '+fmt(now)+' مش '+fmt(ch.target)+'. جرّب تغيّر r بواحد وشوف الفرق.');
+      return;
+    }
+    showErr($('err3'),''); $('ch_ok').style.display='block';
+    ch.solved = true;
+    if(window.akBeep){ window.akBeep(660,.1,'sine'); setTimeout(function(){ window.akBeep(880,.16,'sine'); },120); }
+  }
+  function hintChallenge(){
+    /* أصغر n,r بتحقق الهدف */
+    var best=null;
+    for(var n=2;n<=10;n++) for(var r=1;r<=n;r++){
+      var v = ch.mode==='P'?nPr(n,r):nCr(n,r);
+      if(v===ch.target && (!best || n<best.n)) best={n:n,r:r};
+    }
+    if(best) showErr($('err3'),'هنت: جرّب n = '+best.n+' و r = '+best.r+' مع '+(ch.mode==='P'?'التباديل':'التوافيق')+'.');
+    else showErr($('err3'),'الهدف ده مش متحقق في مدى الماكينة.');
+  }
+
+  /* ---------- wiring ---------- */
+  $('n_rng').addEventListener('input', function(){ setN(this.value); });
+  $('n_num').addEventListener('change', function(){ if(!setN(this.value)) this.value = state.n; });
+  $('r_rng').addEventListener('input', function(){ setR(this.value); });
+  $('r_num').addEventListener('change', function(){ if(!setR(this.value)) this.value = state.r; });
+  Array.prototype.forEach.call($('mode_seg').children, function(b){
+    b.addEventListener('click', function(){ state.mode = b.dataset.mode; sync(); });
+  });
+  $('run').addEventListener('click', run);
+  $('reset').addEventListener('click', function(){ resetAnim(); draw(); });
+  $('build').addEventListener('click', buildBinomial);
+  $('bn_rng').addEventListener('input', function(){ $('bn_num').value = this.value; buildBinomial(); });
+  $('bn_num').addEventListener('change', function(){ $('bn_rng').value = this.value; buildBinomial(); });
+  $('ba').addEventListener('input', buildBinomial);
+  $('bb').addEventListener('input', buildBinomial);
+  $('ch_new').addEventListener('click', newChallenge);
+  $('ch_check').addEventListener('click', checkChallenge);
+  $('ch_hint').addEventListener('click', hintChallenge);
+
+  /* tabs */
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
+    t.addEventListener('click', function(){
+      var i = t.dataset.st;
+      Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(x){ x.setAttribute('aria-selected', String(x===t)); });
+      Array.prototype.forEach.call(document.querySelectorAll('.station'), function(s){ s.hidden = (s.dataset.st !== i); });
+      if(i==='0'){ fit(); }
+      if(i==='1'){ buildBinomial(); }
+      if(window.akBeep) window.akBeep(520,.05,'sine');
+    });
+  });
+
+  window.addEventListener('resize', fit);
+
+  /* init */
+  sync();
+  fit();
+  buildBinomial();
+  newChallenge();
+
+  /* expose for live checks */
+  window.__algebra = { nPr:nPr, nCr:nCr, fact:fact, state:state, C:C };
+})();
+
+
+/* رابط مباشر لتبويب: ?tab=0..3 */
+(function(){
+  try{
+    var m = /[?&]tab=(\d)/.exec(location.search);
+    if(!m) return;
+    var t = document.querySelector('.tab[data-st="'+m[1]+'"]');
+    if(t) setTimeout(function(){ t.click(); }, 80);
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
